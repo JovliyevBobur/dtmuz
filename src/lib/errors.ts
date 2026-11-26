@@ -17,7 +17,7 @@ export function friendlyError(err: unknown): string {
   const e = err as { message?: string; details?: string } | null;
   const msg = e?.message ?? "";
   for (const key of Object.keys(MAP)) {
-    if (msg.includes(key)) return e?.details && key === "NO_TESTS_AVAILABLE" ? `${MAP[key]}: ${e.details}.` : MAP[key]!;
+    if (msg.includes(key)) return e?.details && key === "NO_TESTS_AVAILABLE" ? `${MAP[key]}: ${e.details}.` : (MAP[key] ?? "Xatolik yuz berdi.");
   }
   if (msg.includes("Invalid login credentials")) return "Email yoki parol noto'g'ri.";
   if (msg.includes("Email not confirmed")) return "Email hali tasdiqlanmagan. Pochtangizni tekshiring.";
