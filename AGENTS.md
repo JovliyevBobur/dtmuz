@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep signed-in screens under the client-only `_authenticated` layout and call the existing database RPCs for exam writes; the database owns timing, assignments and scoring.
+- Use one root session provider and auth subscriber; shared header state must reflect login/logout without competing listeners.
+- Load initial signed-in data with route loaders and Query options; keep private query keys scoped to the current user and clear caches on sign-out.
+- Keep admin views under an Outlet layout; database permissions remain authoritative for every action.
+- Store offline pending answers only by attempt on the current origin and remove them on finalization; never store answer keys during an active exam.
