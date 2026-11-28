@@ -3,11 +3,16 @@
 - [x] Database: schema, RLS, roles/permissions, secret answer keys
 - [x] Exam engine (server): start, session, autosave, review flag, submit, auto-submit, grading, results
 - [x] Super Admin bootstrap for Admin@yzu.jbn; brand name "Abituriyent Pro" saved
-- [ ] Storage buckets (private test PDFs, public question images, avatars) — policies exist, buckets not created yet
+- [x] Private storage buckets created for test PDFs, question images and avatars
 - [ ] Scheduled auto-submit backstop job
-- [ ] Design system (dark/light), public pages (landing, about, how-it-works, faq, privacy, terms)
-- [ ] Auth pages: login, register, forgot/reset password, verify email
-- [ ] User cabinet: dashboard, exam/new, exam runner, results, history, profile, notifications
-- [ ] Admin: dashboard, subjects, test sets (+new, review), users, roles, attempts, reports, announcements, audit logs, settings
+- [x] Design system (dark/light), public pages (home, about, how-it-works, faq, privacy, terms)
+- [x] Auth: login, register, forgot/reset password and email-confirmation state
+- [x] Cabinet, exam selection, runner, results, history, profile and notification read view
+- [ ] Profile avatar upload, account deletion request and notification management
+- [x] Admin: real dashboard and manual test-set/question creation, validation and activation
+- [ ] Admin: subjects, users, roles, attempts, reports, announcements, audit logs, settings
 - [ ] PDF import: text extraction + AI OCR adapter, answer key parsing, validation/activation
-- [ ] Scoring tests, end-to-end verification
+- [x] Scoring and exam rule tests (9 tests passed)
+- [x] End-to-end: admin creates/validates/activates 90 questions; start, answer, flag, reload, offline retry, submit, 9.4 score, history, sign-out verified with a test user
+
+- [ ] Set the requested Super Admin account password through Auth — blocked: chosen email domain is rejected; waiting for a valid email.

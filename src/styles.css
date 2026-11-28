@@ -30,6 +30,10 @@
  */
 
 @theme inline {
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-accent: var(--hero-accent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -80,6 +84,10 @@
 }
 
 :root {
+  --hero: oklch(0.21 0.01 270);
+  --hero-foreground: oklch(0.98 0.005 270);
+  --hero-muted: oklch(0.81 0.015 270);
+  --hero-accent: oklch(0.82 0.12 135);
   --radius: 0.75rem;
   --background: oklch(0.985 0.004 270);
   --foreground: oklch(0.27 0.04 275);
@@ -176,3 +184,8 @@
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+
+.hero-shade { background: linear-gradient(90deg, var(--hero) 0%, color-mix(in oklab, var(--hero) 92%, transparent) 29%, color-mix(in oklab, var(--hero) 25%, transparent) 70%, transparent 100%); }
+@media (max-width: 640px) { .hero-shade { background: color-mix(in oklab, var(--hero) 80%, transparent); } }
+* { letter-spacing: 0 !important; }
+@media print { header, footer, button { display: none !important; } }

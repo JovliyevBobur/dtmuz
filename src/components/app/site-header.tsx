@@ -19,6 +19,7 @@ const APP_LINKS = [
   { to: "/exam/new", label: "Imtihon" },
   { to: "/history", label: "Tarix" },
   { to: "/profile", label: "Profil" },
+  { to: "/notifications", label: "Xabarlar" },
 ] as const;
 
 export function SiteHeader() {
@@ -40,7 +41,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
         <Logo />
-        <nav className="ml-6 hidden items-center gap-1 md:flex">
+        <nav className="ml-6 hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -65,17 +66,17 @@ export function SiteHeader() {
             </Button>
           )}
           {user && (
-            <Button variant="ghost" size="sm" onClick={signOut} className="hidden md:inline-flex">
+            <Button variant="ghost" size="sm" onClick={signOut} className="hidden lg:inline-flex">
               <LogOut className="mr-1 h-4 w-4" /> Chiqish
             </Button>
           )}
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menyu">
+          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menyu">
             <Menu className="h-4 w-4" />
           </Button>
         </div>
       </div>
       {open && (
-        <nav className="flex flex-col gap-1 border-t px-4 py-3 md:hidden">
+        <nav className="flex flex-col gap-1 border-t px-4 py-3 lg:hidden">
           {links.map((l) => (
             <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-md px-2 py-2 text-sm">
               {l.label}
@@ -83,9 +84,9 @@ export function SiteHeader() {
           ))}
           {staff && <Link to="/admin" className="rounded-md px-2 py-2 text-sm">Admin</Link>}
           {user && (
-            <button onClick={signOut} className="rounded-md px-2 py-2 text-left text-sm text-destructive">
+            <Button variant="ghost" onClick={signOut} className="justify-start text-destructive">
               Chiqish
-            </button>
+            </Button>
           )}
         </nav>
       )}
