@@ -37,3 +37,4 @@ use the editor.
 - Store offline pending answers only by attempt on the current origin and remove them on finalization; never store answer keys during an active exam.
 
 - Choose the post-login destination from a database role check, never an email or embedded credential; privileged access remains enforced by database permissions.
+- Authorize private question images through storage RLS using upload ownership, assigned exam questions and scoped staff permissions; matching image access to exam access prevents question-bank downloads.

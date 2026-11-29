@@ -1029,6 +1029,7 @@ export type Database = {
         Args: { _perm: string; _test_set_id: string; _user_id: string }
         Returns: boolean
       }
+      can_read_question_asset: { Args: { p_path: string }; Returns: boolean }
       compute_score: {
         Args: { a: number; b: number; m: number }
         Returns: number
