@@ -15,4 +15,4 @@
 - [x] Scoring and exam rule tests (9 tests passed)
 - [x] End-to-end: admin creates/validates/activates 90 questions; start, answer, flag, reload, offline retry, submit, 9.4 score, history, sign-out verified with a test user
 
-- [ ] Set the requested Super Admin account password through Auth — blocked: chosen email domain is rejected; waiting for a valid email.
+- [x] Super Admin provisioned and pre-confirmed without email; requested password sign-in opens /admin directly, verified through UI and reload.

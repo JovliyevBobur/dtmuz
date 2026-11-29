@@ -35,3 +35,5 @@ use the editor.
 - Load initial signed-in data with route loaders and Query options; keep private query keys scoped to the current user and clear caches on sign-out.
 - Keep admin views under an Outlet layout; database permissions remain authoritative for every action.
 - Store offline pending answers only by attempt on the current origin and remove them on finalization; never store answer keys during an active exam.
+
+- Choose the post-login destination from a database role check, never an email or embedded credential; privileged access remains enforced by database permissions.

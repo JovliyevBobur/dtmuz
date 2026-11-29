@@ -8,6 +8,7 @@ import { PublicLayout, pageHead } from '@/components/app/public-layout';
 import { supabase } from '@/integrations/supabase/client';
 import { friendlyError } from '@/lib/errors';
 import { useSessionUser } from '@/lib/session';
+import { loginDestination } from '@/lib/login-destination';
 export const Route = createFileRoute('/auth')({ head: () => pageHead('Kirish va ro‘yxatdan o‘tish', 'Abituriyent Pro hisobingizga kiring yoki bepul hisob oching.'), component: Auth });
 function Auth() {
   const [mode, setMode] = useState<'login'|'register'|'forgot'>('login');
@@ -31,8 +32,12 @@ function Auth() {
         const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin, data: { full_name: name.trim() } } });
         if (error) throw error; setSent(true);
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error; await navigate({ to: '/dashboard' });
+        const { data: signedIn, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        const { data: isSuperAdmin, error: roleError } = await supabase.rpc('has_role', { _user_id: signedIn.user.id, _role: 'super_admin' });
+        if (roleError) throw roleError;
+        setPassword('');
+        await navigate({ to: loginDestination(Boolean(isSuperAdmin)) });
       }
     } catch (err) { setError(friendlyError(err)); } finally { setBusy(false); }
   }
