@@ -9,8 +9,10 @@
 - [x] Auth: login, register, forgot/reset password and email-confirmation state
 - [x] Cabinet, exam selection, runner, results, history, profile and notification read view
 - [ ] Profile avatar upload, account deletion request and notification management
+  - [ ] Current continuation: private avatar upload/removal, profile summary, deletion request/cancellation, notification filters and controls
 - [x] Admin: real dashboard and manual test-set/question creation, validation and activation
 - [ ] Admin: subjects, users, roles, attempts, reports, announcements, audit logs, settings
+  - [ ] Current continuation: subject creation/editing/status and searchable user list/blocking/history
 - [ ] PDF import: text extraction + AI OCR adapter, answer key parsing, validation/activation
 - [x] Scoring and exam rule tests (9 tests passed)
 - [x] End-to-end: admin creates/validates/activates 90 questions; start, answer, flag, reload, offline retry, submit, 9.4 score, history, sign-out verified with a test user
