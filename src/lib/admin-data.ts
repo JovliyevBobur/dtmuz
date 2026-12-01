@@ -20,7 +20,7 @@ export const adminAccessOptions = (userId: string) => queryOptions({
   },
 });
 export const subjectSchema = z.object({
-  name: z.string().trim().min(2).max(100), description: z.string().trim().max(1000),
+  name: z.string().trim().min(2).max(80), description: z.string().trim().max(500),
   category: z.enum(['main','compulsory']), icon_key: z.string().min(1),
   sort_order: z.number().int().min(0).max(10000), compulsory_question_count: z.number().int().min(0).max(30),
   is_active: z.boolean(), is_archived: z.boolean(),
@@ -43,6 +43,9 @@ export type UserFilters = z.infer<typeof userFilterSchema>;
 export interface AdminUser {
   id: string; email: string; full_name: string; created_at: string; is_blocked: boolean;
   email_confirmed: boolean; last_sign_in_at: string | null; roles: AppRole[]; attempts: number; best_score: number | null;
+}
+export function canManageUser(viewerId: string, target: Pick<AdminUser, 'id' | 'roles'>, access: Pick<AdminAccess, 'superAdmin' | 'users.manage'>) {
+  return access['users.manage'] && viewerId !== target.id && (!target.roles.includes('super_admin') || access.superAdmin);
 }
 export const usersOptions = (userId: string, filters: UserFilters) => queryOptions({
   queryKey: ['admin-users', userId, filters],

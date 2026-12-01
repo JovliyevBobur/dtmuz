@@ -38,3 +38,6 @@ use the editor.
 
 - Choose the post-login destination from a database role check, never an email or embedded credential; privileged access remains enforced by database permissions.
 - Authorize private question images through storage RLS using upload ownership, assigned exam questions and scoped staff permissions; matching image access to exam access prevents question-bank downloads.
+- Keep avatar files private in per-user folders, validate uploads and update the profile before deleting the old file; failed uploads must not remove the current photo.
+- Keep administrator access and list query keys scoped to the viewer, and use existing permission-checked RPCs for user management; UI permissions do not replace database enforcement.
+- Account deletion uses the existing request/cancellation workflow, never immediate browser-side account deletion; administrators must review requests before erasing data.
