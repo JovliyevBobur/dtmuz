@@ -11,6 +11,9 @@ const MAP: Record<string, string> = {
   NOT_FOUND: "Ma'lumot topilmadi.",
   TEST_SET_LOCKED: "Faol testni tahrirlash mumkin emas.",
   TEST_SET_INVALID: "Test hali to'liq emas.",
+  BULK_IMPORT_COUNT: "Savollar soni fan uchun belgilangan 10 yoki 30 taga mos bo‘lishi kerak.",
+  BULK_IMPORT_INVALID: "Savol matni, barcha A–D variantlari va javob kalitlarini tekshiring.",
+  BULK_IMPORT_NOT_EMPTY: "Bu to‘plamda savollar mavjud. Ommaviy yuklash uchun yangi yoki bo‘sh to‘plam tanlang.",
 };
 
 export function friendlyError(err: unknown): string {

@@ -1048,6 +1048,15 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      bulk_import_test_questions: {
+        Args: {
+          p_questions: Json
+          p_subject: string
+          p_test_set?: string
+          p_title: string
+        }
+        Returns: string
+      }
       can_access_subject: {
         Args: { _subject_id: string; _user_id: string }
         Returns: boolean

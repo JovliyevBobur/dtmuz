@@ -41,3 +41,4 @@ use the editor.
 - Keep avatar files private in per-user folders, validate uploads and update the profile before deleting the old file; failed uploads must not remove the current photo.
 - Keep administrator access and list query keys scoped to the viewer, and use existing permission-checked RPCs for user management; UI permissions do not replace database enforcement.
 - Account deletion uses the existing request/cancellation workflow, never immediate browser-side account deletion; administrators must review requests before erasing data.
+- Bulk question imports use one permission-checked database transaction and only create new or fill empty sets, so invalid batches cannot leave partial questions or overwrite existing content.

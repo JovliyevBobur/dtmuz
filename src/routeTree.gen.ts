@@ -30,6 +30,7 @@ import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authentic
 import { Route as AuthenticatedExamAttemptIdRouteImport } from './routes/_authenticated/exam.$attemptId'
 import { Route as AuthenticatedExamNewRouteImport } from './routes/_authenticated/exam.new'
 import { Route as AuthenticatedResultsAttemptIdRouteImport } from './routes/_authenticated/results.$attemptId'
+import { Route as AuthenticatedAdminSubjectSubjectIdRouteImport } from './routes/_authenticated/admin.subject.$subjectId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -139,6 +140,12 @@ const AuthenticatedResultsAttemptIdRoute =
     path: '/results/$attemptId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminSubjectSubjectIdRoute =
+  AuthenticatedAdminSubjectSubjectIdRouteImport.update({
+    id: '/subject/$subjectId',
+    path: '/subject/$subjectId',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/exam/new': typeof AuthenticatedExamNewRoute
   '/results/$attemptId': typeof AuthenticatedResultsAttemptIdRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/subject/$subjectId': typeof AuthenticatedAdminSubjectSubjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -182,6 +190,7 @@ export interface FileRoutesByTo {
   '/exam/new': typeof AuthenticatedExamNewRoute
   '/results/$attemptId': typeof AuthenticatedResultsAttemptIdRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/subject/$subjectId': typeof AuthenticatedAdminSubjectSubjectIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -206,6 +215,7 @@ export interface FileRoutesById {
   '/_authenticated/exam/new': typeof AuthenticatedExamNewRoute
   '/_authenticated/results/$attemptId': typeof AuthenticatedResultsAttemptIdRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/subject/$subjectId': typeof AuthenticatedAdminSubjectSubjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/exam/new'
     | '/results/$attemptId'
     | '/admin/'
+    | '/admin/subject/$subjectId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -251,6 +262,7 @@ export interface FileRouteTypes {
     | '/exam/new'
     | '/results/$attemptId'
     | '/admin'
+    | '/admin/subject/$subjectId'
   id:
     | '__root__'
     | '/'
@@ -274,6 +286,7 @@ export interface FileRouteTypes {
     | '/_authenticated/exam/new'
     | '/_authenticated/results/$attemptId'
     | '/_authenticated/admin/'
+    | '/_authenticated/admin/subject/$subjectId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedResultsAttemptIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/subject/$subjectId': {
+      id: '/_authenticated/admin/subject/$subjectId'
+      path: '/subject/$subjectId'
+      fullPath: '/admin/subject/$subjectId'
+      preLoaderRoute: typeof AuthenticatedAdminSubjectSubjectIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
@@ -445,6 +465,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminTestsRoute: typeof AuthenticatedAdminTestsRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminSubjectSubjectIdRoute: typeof AuthenticatedAdminSubjectSubjectIdRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
@@ -452,6 +473,8 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminTestsRoute: AuthenticatedAdminTestsRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminSubjectSubjectIdRoute:
+    AuthenticatedAdminSubjectSubjectIdRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =

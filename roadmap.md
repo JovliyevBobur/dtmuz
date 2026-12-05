@@ -14,6 +14,7 @@
 - [ ] Admin: subjects, users, roles, attempts, reports, announcements, audit logs, settings
   - [x] Subject creation/editing/status and searchable user list/blocking/history; create/edit/activate/archive and block/unblock verified with a temporary admin, role removed afterward
 - [ ] PDF import: text extraction + AI OCR adapter, answer key parsing, validation/activation
+- [ ] Current request: subject-level bulk import of 10/30 questions with answer keys; verify atomic save and signed-in UI.
 - [x] Scoring and exam rule tests (9 tests passed)
 - [x] End-to-end: admin creates/validates/activates 90 questions; start, answer, flag, reload, offline retry, submit, 9.4 score, history, sign-out verified with a test user
 
