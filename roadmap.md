@@ -10,7 +10,7 @@
 - [x] Cabinet, exam selection, runner, results, history, profile and notification read view
 - [x] Profile avatar upload, account deletion request and notification management
   - [x] Private avatar upload/removal, profile summary, deletion request/cancellation, notification filters and controls verified through signed-in UI and reload
-- [x] Admin: real dashboard and manual test-set/question creation, validation and activation
+- [x] Admin: real dashboard, test-set creation, bulk question import, validation and activation
 - [ ] Admin: subjects, users, roles, attempts, reports, announcements, audit logs, settings
   - [x] Subject creation/editing/status and searchable user list/blocking/history; create/edit/activate/archive and block/unblock verified with a temporary admin, role removed afterward
 - [ ] PDF import: text extraction + AI OCR adapter, answer key parsing, validation/activation
@@ -19,3 +19,5 @@
 - [x] End-to-end: admin creates/validates/activates 90 questions; start, answer, flag, reload, offline retry, submit, 9.4 score, history, sign-out verified with a test user
 
 - [x] Super Admin provisioned and pre-confirmed without email; requested password sign-in opens /admin directly, verified through UI and reload.
+
+- [x] Remove single-question entry/loading/editing from administrator tests; retain bulk import and test validation/activation.

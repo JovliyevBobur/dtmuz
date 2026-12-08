@@ -42,3 +42,5 @@ use the editor.
 - Keep administrator access and list query keys scoped to the viewer, and use existing permission-checked RPCs for user management; UI permissions do not replace database enforcement.
 - Account deletion uses the existing request/cancellation workflow, never immediate browser-side account deletion; administrators must review requests before erasing data.
 - Bulk question imports use one permission-checked database transaction and only create new or fill empty sets, so invalid batches cannot leave partial questions or overwrite existing content.
+
+- The administrator test editor offers bulk question import only; keep single-question forms and direct multi-step question writes removed to preserve the transactional import workflow.
