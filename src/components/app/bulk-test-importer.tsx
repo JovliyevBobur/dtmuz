@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { friendlyError } from '@/lib/errors';
 import { bulkTemplates, parseBulkQuestions, type BulkQuestion } from '@/lib/bulk-test-import';
+import { bulkFileAccept, bulkFileFormats, readBulkImportFile } from '@/lib/bulk-import-file';
 
 function download(name: string, content: string) {
   const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
@@ -35,14 +36,7 @@ export function BulkTestImporter({ subjectId, expected, testSetId, existingTitle
     if (!file) return;
     setReading(true); setError(''); setPreview(null);
     try {
-      if (file.size > 10 * 1024 * 1024) throw new Error('Fayl hajmi 10 MB dan oshmasligi kerak.');
-      let text: string;
-      if (/\.pdf$/i.test(file.name)) {
-        const { extractText } = await import('unpdf');
-        text = (await extractText(new Uint8Array(await file.arrayBuffer()), { mergePages: true })).text;
-        if (!text.trim()) throw new Error('PDF ichida matn topilmadi. Skan o‘rniga matnli PDF yoki TXT fayl tanlang.');
-      } else if (/\.txt$/i.test(file.name)) text = await file.text();
-      else throw new Error('PDF yoki TXT fayl tanlang.');
+      const text = await readBulkImportFile(file, target);
       change(text, target); toast.success(`${file.name} o‘qildi.`);
     } catch (e) { setError(e instanceof Error ? e.message : 'Faylni o‘qib bo‘lmadi.'); }
     finally { setReading(false); }
@@ -73,8 +67,8 @@ export function BulkTestImporter({ subjectId, expected, testSetId, existingTitle
     <fieldset disabled={busy || reading || saved} className="mt-6 space-y-5">
       {!testSetId && <div className="max-w-xl space-y-2"><Label htmlFor="bulk-title">Test to‘plami nomi</Label><Input id="bulk-title" maxLength={200} required value={title} onChange={e => setTitle(e.target.value)}/></div>}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><Label htmlFor="bulk-questions">Savollar · {expected} ta</Label><Button variant="outline" size="sm" asChild><label htmlFor="bulk-question-file"><FileUp/>Savollar fayli</label></Button><input id="bulk-question-file" aria-label="Savollar fayli" className="sr-only" type="file" accept=".pdf,.txt" onChange={e => { void readFile(e.target.files?.[0], 'questions'); e.target.value = ''; }}/></div><Textarea id="bulk-questions" className="min-h-80 font-mono text-sm" value={questions} onChange={e => change(e.target.value, 'questions')} placeholder={'1. Savol matni\nA) Birinchi variant\nB) Ikkinchi variant\nC) Uchinchi variant\nD) To‘rtinchi variant\n\n2. Savol matni…'}/></div>
-        <div className="min-w-0 space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><Label htmlFor="bulk-answers">Javob kalitlari · {expected} ta</Label><Button variant="outline" size="sm" asChild><label htmlFor="bulk-answer-file"><FileUp/>Javoblar fayli</label></Button><input id="bulk-answer-file" aria-label="Javoblar fayli" className="sr-only" type="file" accept=".pdf,.txt" onChange={e => { void readFile(e.target.files?.[0], 'answers'); e.target.value = ''; }}/></div><Textarea id="bulk-answers" className="min-h-80 font-mono text-sm" value={answers} onChange={e => change(e.target.value, 'answers')} placeholder={'1-A\n2-C\n3-B\n4-D\n…'}/></div>
+        <div className="min-w-0 space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><Label htmlFor="bulk-questions">Savollar · {expected} ta</Label><Button variant="outline" size="sm" asChild><label htmlFor="bulk-question-file"><FileUp/>Savollar fayli</label></Button><input id="bulk-question-file" aria-label="Savollar fayli" className="sr-only" type="file" accept={bulkFileAccept} onChange={e => { void readFile(e.target.files?.[0], 'questions'); e.target.value = ''; }}/></div><p className="text-xs text-muted-foreground">{bulkFileFormats}</p><Textarea id="bulk-questions" className="min-h-80 font-mono text-sm" value={questions} onChange={e => change(e.target.value, 'questions')} placeholder={'1. Savol matni\nA) Birinchi variant\nB) Ikkinchi variant\nC) Uchinchi variant\nD) To‘rtinchi variant\n\n2. Savol matni…'}/></div>
+        <div className="min-w-0 space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><Label htmlFor="bulk-answers">Javob kalitlari · {expected} ta</Label><Button variant="outline" size="sm" asChild><label htmlFor="bulk-answer-file"><FileUp/>Javoblar fayli</label></Button><input id="bulk-answer-file" aria-label="Javoblar fayli" className="sr-only" type="file" accept={bulkFileAccept} onChange={e => { void readFile(e.target.files?.[0], 'answers'); e.target.value = ''; }}/></div><p className="text-xs text-muted-foreground">{bulkFileFormats}</p><Textarea id="bulk-answers" className="min-h-80 font-mono text-sm" value={answers} onChange={e => change(e.target.value, 'answers')} placeholder={'1-A\n2-C\n3-B\n4-D\n…'}/></div>
       </div>
       <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={check}><CheckCircle2/>{reading ? 'Fayl o‘qilmoqda…' : 'Savol va javoblarni tekshirish'}</Button>{preview && <Button onClick={save}><Save/>{busy ? 'Saqlanmoqda…' : `${expected} ta savolni saqlash`}</Button>}</div>
     </fieldset>

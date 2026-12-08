@@ -44,3 +44,4 @@ use the editor.
 - Bulk question imports use one permission-checked database transaction and only create new or fill empty sets, so invalid batches cannot leave partial questions or overwrite existing content.
 
 - The administrator test editor offers bulk question import only; keep single-question forms and direct multi-step question writes removed to preserve the transactional import workflow.
+- Extract import documents locally through the shared bulk-import-file module with lazy browser-only readers; keep all formats on the same validated transactional save path and never render uploaded HTML.

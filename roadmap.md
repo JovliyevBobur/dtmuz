@@ -21,3 +21,4 @@
 - [x] Super Admin provisioned and pre-confirmed without email; requested password sign-in opens /admin directly, verified through UI and reload.
 
 - [x] Remove single-question entry/loading/editing from administrator tests; retain bulk import and test validation/activation.
+- [ ] Extend both question and answer uploads to Word DOCX, Excel XLSX, CSV and Markdown alongside PDF/TXT; verify file extraction and signed-in upload preview.
