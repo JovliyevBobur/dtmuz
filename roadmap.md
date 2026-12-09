@@ -22,3 +22,5 @@
 
 - [x] Remove single-question entry/loading/editing from administrator tests; retain bulk import and test validation/activation.
 - [x] Extend both question and answer uploads to Word DOCX, Excel XLSX, CSV and Markdown alongside PDF/TXT; 13 tests passed and signed-in temporary administrator validated DOCX/XLSX (30) and CSV/DOCX (10) previews without saving test data.
+
+- [ ] Fix ambiguous biology import labels and add per-question private images to bulk imports; verify save and readback.

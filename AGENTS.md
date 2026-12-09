@@ -45,3 +45,5 @@ use the editor.
 
 - The administrator test editor offers bulk question import only; keep single-question forms and direct multi-step question writes removed to preserve the transactional import workflow.
 - Extract import documents locally through the shared bulk-import-file module with lazy browser-only readers; keep all formats on the same validated transactional save path and never render uploaded HTML.
+- Bulk import parsing recognizes ordered answer blocks; preserve lowercase matching bands, nested numbering and scientist initials as content rather than isolated answer labels.
+- Stage question images locally until bulk save, upload to private per-user paths, and validate ownership and metadata in the existing transactional import RPC; delete new uploads on failed imports, never after a successful import.

@@ -30,4 +30,12 @@ describe.skipIf(!sql)('Deployed bulk import safeguards', () => {
     expect(row?.['anonymous']).toBe(false);
     expect(row?.['authenticated']).toBe(true);
   });
+  it('only attaches existing private images owned by the uploader', () => {
+    expect(definition).toContain("o.bucket_id='question-assets'");
+    expect(definition).toContain('o.owner_id=v_user::text');
+    expect(definition).toContain("split_part(v_item->>'image_path','/',1) <> v_user::text");
+    expect(definition).toContain("('image/jpeg','image/png','image/webp')");
+    expect(definition).toContain('BETWEEN 1 AND 5242880');
+    expect(definition).toContain("'approved',v_item->>'image_path'");
+  });
 });

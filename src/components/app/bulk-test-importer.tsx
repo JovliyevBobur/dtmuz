@@ -9,6 +9,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { friendlyError } from '@/lib/errors';
 import { bulkTemplates, parseBulkQuestions, type BulkQuestion } from '@/lib/bulk-test-import';
 import { bulkFileAccept, bulkFileFormats, readBulkImportFile } from '@/lib/bulk-import-file';
+import { QuestionImagePicker } from '@/components/app/question-image-picker';
+import { questionImageExtension } from '@/lib/question-image';
 
 function download(name: string, content: string) {
   const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
@@ -27,9 +29,10 @@ export function BulkTestImporter({ subjectId, expected, testSetId, existingTitle
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [images, setImages] = useState<Record<number, File>>({});
   const templates = bulkTemplates(expected);
   function change(value: string, target: 'questions' | 'answers') {
-    if (target === 'questions') setQuestions(value); else setAnswers(value);
+    if (target === 'questions') { setQuestions(value); setImages({}); } else setAnswers(value);
     setPreview(null); setError('');
   }
   async function readFile(file: File | undefined, target: 'questions' | 'answers') {
@@ -49,16 +52,35 @@ export function BulkTestImporter({ subjectId, expected, testSetId, existingTitle
     if (!preview || busy || saved) return;
     if (!title.trim()) { setError('Test nomini kiriting.'); return; }
     setBusy(true); setError('');
+    const uploaded: string[] = [];
+    let committed = false;
     try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const userId = sessionData.session?.user.id;
+      if (!userId) throw new Error('Qayta tizimga kiring.');
+      const payload = [];
+      for (const [index, question] of preview.entries()) {
+        const image = images[index];
+        if (!image) { payload.push(question); continue; }
+        const path = `${userId}/${crypto.randomUUID()}.${questionImageExtension(image.type)}`;
+        const result = await supabase.storage.from('question-assets').upload(path, image, { contentType: image.type, upsert: false });
+        if (result.error) throw result.error;
+        uploaded.push(path);
+        payload.push({ ...question, image_path: path });
+      }
       const { data, error: requestError } = await supabase.rpc('bulk_import_test_questions', {
-        p_subject: subjectId, p_title: title.trim(), p_questions: preview,
+        p_subject: subjectId, p_title: title.trim(), p_questions: payload,
         ...(testSetId ? { p_test_set: testSetId } : {}),
       });
       if (requestError) throw requestError;
       if (!data) throw new Error('Saqlangan to‘plam topilmadi.');
+      committed = true;
       setSaved(true); toast.success(`${preview.length} ta savol va javoblari saqlandi.`);
       await onSaved(data);
-    } catch (e) { setError(friendlyError(e)); }
+    } catch (e) {
+      if (!committed && uploaded.length) await supabase.storage.from('question-assets').remove(uploaded);
+      setError(friendlyError(e));
+    }
     finally { setBusy(false); }
   }
   if (expected !== 10 && expected !== 30) return <p className="py-5 text-sm text-warning">Bu fan uchun {expected} ta savol belgilangan. Ommaviy yuklash 10 yoki 30 savolli fanlar uchun mavjud.</p>;
@@ -74,6 +96,6 @@ export function BulkTestImporter({ subjectId, expected, testSetId, existingTitle
     </fieldset>
     {error && <p role="alert" className="mt-4 break-words text-sm text-destructive">{error}</p>}
     {saved && <p role="status" className="mt-4 text-sm text-success">{expected} ta savol va javoblari saqlandi.</p>}
-    {preview && <div className="mt-6"><p className="mb-4 flex items-center gap-2 text-sm text-success"><CheckCircle2 className="h-4 w-4"/>{preview.length} ta savol · {preview.length} ta javob · Tayyor</p><div className="max-h-96 overflow-y-auto divide-y border-y">{preview.map((q, i) => <details key={i} className="py-3"><summary className="cursor-pointer break-words text-sm font-medium">{i + 1}. {q.body} <span className="ml-2 font-mono text-success">[{q.correct}]</span></summary><div className="mt-3 grid gap-2 pl-4">{Object.entries(q.options).map(([key, value]) => <p key={key} className={`whitespace-pre-wrap break-words text-sm ${key === q.correct ? 'text-success' : 'text-muted-foreground'}`}>{key}) {value}</p>)}</div></details>)}</div></div>}
+    {preview && <div className="mt-6"><p className="mb-4 flex items-center gap-2 text-sm text-success"><CheckCircle2 className="h-4 w-4"/>{preview.length} ta savol · {preview.length} ta javob · Tayyor</p><div className="max-h-96 overflow-y-auto divide-y border-y">{preview.map((q, i) => <details key={i} className="py-3"><summary className="cursor-pointer break-words text-sm font-medium">{i + 1}. {q.body} <span className="ml-2 font-mono text-success">[{q.correct}]</span></summary><div className="mt-3 grid gap-2 pl-4">{Object.entries(q.options).map(([key, value]) => <p key={key} className={`whitespace-pre-wrap break-words text-sm ${key === q.correct ? 'text-success' : 'text-muted-foreground'}`}>{key}) {value}</p>)}<QuestionImagePicker number={i + 1} file={images[i]} disabled={busy || saved || reading} onError={setError} onChange={file => setImages(current => { const next = { ...current }; if (file) next[i] = file; else delete next[i]; return next; })}/></div></details>)}</div></div>}
   </section>;
 }
